@@ -86,8 +86,15 @@ export default async function PostPage(props: Props) {
               <div className="">
                 {post?.coverImage && <CoverImage image={post.coverImage} priority />}
               </div>
-              {post.content?.length && (
-                <PortableText className="max-w-2xl" value={post.content as PortableTextBlock[]} />
+              {post.legacyHTML ? (
+                <div
+                  className="max-w-2xl prose prose-gray"
+                  dangerouslySetInnerHTML={{ __html: post.legacyHTML }}
+                />
+              ) : (
+                post.content?.length && (
+                  <PortableText className="max-w-2xl" value={post.content as PortableTextBlock[]} />
+                )
               )}
             </article>
           </div>

@@ -82,6 +82,20 @@ export const post = defineType({
       type: 'reference',
       to: [{type: 'person'}],
     }),
+    defineField({
+      name: 'legacyId',
+      title: 'Legacy WordPress ID',
+      type: 'number',
+      readOnly: true,
+      description: 'Original WordPress post ID (read-only)',
+    }),
+    defineField({
+      name: 'legacyHTML',
+      title: 'Legacy HTML Content',
+      type: 'text',
+      readOnly: true,
+      description: 'Original HTML content from WordPress (read-only)',
+    }),
   ],
   // List preview configuration. https://www.sanity.io/docs/previews-list-views
   preview: {

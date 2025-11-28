@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { writeClient } from '@/sanity/lib/writeClient'
 import { dataset, projectId } from '@/sanity/lib/api'
+import { writeClient } from '@/sanity/lib/writeClient'
+import { NextRequest, NextResponse } from 'next/server'
 
 // ============================================================================
 // Types
@@ -46,7 +46,7 @@ function decodeHtmlEntities(text: string): string {
     '&amp;': '&',
     '&lt;': '<',
     '&gt;': '>',
-    '&quot;': '"',
+    '&quot;': '"', 
     '&#39;': "'",
     '&#8217;': "'",
     '&#8216;': "'",
